@@ -1,0 +1,31 @@
+name: Publish package to pub.dev
+description: Set up the toolchain and publish a Flutter package
+
+inputs:
+  package-directory:
+    description: Path to the package
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: moonrepo/setup-toolchain@v0
+      with:
+        auto-install: true
+    - name: Read Dart version
+      id: dart-version
+      shell: bash
+      run: |
+        version=$(python3 -c 'import os, tomllib; print(tomllib.load(open(os.path.join(os.environ["GITHUB_WORKSPACE"], ".prototools"), "rb"))["dart"])')
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+    - uses: dart-lang/setup-dart@v1 # Configure `PUB_TOKEN` for OIDC
+      with:
+        sdk: ${{ steps.dart-version.outputs.version }}
+    - name: Get Flutter packages
+      shell: bash
+      working-directory: ${{ inputs.package-directory }}
+      run: flutter pub get
+    - name: Publish to pub.dev
+      shell: bash
+      working-directory: ${{ inputs.package-directory }}
+      run: flutter pub publish --force

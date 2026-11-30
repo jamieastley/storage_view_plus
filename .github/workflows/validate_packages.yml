@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         package:
-          - packages/flutter_secure_storage_view_driver
+          - packages/flutter_secure_storage_view_driver_plus
           - packages/shared_preferences_storage_view_driver
           - packages/storage_view_plus
     name: Validate ${{ matrix.package }}

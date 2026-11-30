@@ -7,3 +7,4 @@ dart = "github://KonstantinKai/proto-dart-plugin"
 
 [settings]
 unstable-lockfile = true
+detect-strategy = "prefer-prototools"

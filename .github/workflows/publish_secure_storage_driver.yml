@@ -2,8 +2,8 @@ name: Publish flutter_secure_storage_view_driver_plus to pub.dev
 
 on:
   push:
-    tags:
-      - 'secure_storage_driver-v[0-9]+.[0-9]+.[0-9]+'
+    branches:
+      - ci/update-actions
 
 jobs:
   pub_dev_publish:

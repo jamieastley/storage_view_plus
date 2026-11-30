@@ -1,6 +1,6 @@
 name: flutter_secure_storage_view_driver_plus
-description: Flutter secure storage driver for storage_view. Flutter inspector tool for any database, storage
-version: 0.2.0-dev.1
+description: Flutter secure storage driver for storage_view_plus. Flutter inspector tool for any database, storage
+version: 0.2.0-dev.2
 homepage: https://github.com/jamieastley/storage_view_plus
 
 environment:
@@ -11,7 +11,7 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
-  storage_view: ^0.1.0-dev.5
+  storage_view_plus: ^0.2.0
   flutter_secure_storage: ^9.0.0
 
 dev_dependencies:

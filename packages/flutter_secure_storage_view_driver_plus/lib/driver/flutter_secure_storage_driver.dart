@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:storage_view_plus/storage_view_plus.dart';
+import 'package:storage_view/storage_view.dart';
 
 class FlutterSecureStorageDriver implements StorageDriver {
   FlutterSecureStorageDriver(this.secureStorage);

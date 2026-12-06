@@ -1,7 +1,3 @@
-## 0.2.0-dev.2
-
-- Dummy test release
-
 ## 0.2.0-dev.1
 
 - chore: rename package to prepare for pub.dev publish (#7)

@@ -28,4 +28,4 @@ runs:
     - name: Publish to pub.dev
       shell: bash
       working-directory: ${{ inputs.package-directory }}
-      run: flutter pub publish -n
+      run: flutter pub publish --force

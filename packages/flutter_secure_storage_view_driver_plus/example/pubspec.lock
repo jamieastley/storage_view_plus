@@ -156,7 +156,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "0.1.0-dev.5"
+    version: "0.2.0-dev.1"
   flutter_secure_storage_web:
     dependency: transitive
     description:

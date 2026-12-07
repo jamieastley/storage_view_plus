@@ -1,0 +1,33 @@
+name: Detect Dart SDK version
+description: Detect the Dart SDK bundled with the configured Flutter version; requires proto and Flutter to be installed
+
+outputs:
+  version:
+    description: Dart SDK version
+    value: ${{ steps.detect.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Detect Dart SDK version
+      id: detect
+      shell: bash
+      run: |
+        set -o pipefail
+        version=$(
+          proto run flutter --exe dart -- --version 2>&1 |
+            python3 -c '
+        import re
+        import sys
+
+        output = sys.stdin.read()
+        match = re.search(
+            r"(?m)^Dart SDK version: (\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)(?:\s|$)",
+            output,
+        )
+        if not match:
+            sys.exit(f"Could not extract Dart SDK version from: {output}")
+        print(match.group(1))
+        '
+        )
+        echo "version=$version" >> "$GITHUB_OUTPUT"

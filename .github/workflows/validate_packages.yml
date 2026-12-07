@@ -20,9 +20,6 @@ jobs:
       - uses: moonrepo/setup-toolchain@v0
         with:
           auto-install: true
-      - name: Detect Dart version
-        id: dart-version
-        uses: ./.github/actions/dart-version
       - name: flutter analyze
         run: flutter analyze
         working-directory: ${{ matrix.package }}

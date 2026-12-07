@@ -30,4 +30,5 @@ runs:
         print(match.group(1))
         '
         )
+        echo $version
         echo "version=$version" >> "$GITHUB_OUTPUT"

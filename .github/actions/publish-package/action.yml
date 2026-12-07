@@ -12,12 +12,9 @@ runs:
     - uses: moonrepo/setup-toolchain@v0
       with:
         auto-install: true
-    - name: Read Dart version
+    - name: Detect Dart version
       id: dart-version
-      shell: bash
-      run: |
-        version=$(python3 -c 'import os, tomllib; print(tomllib.load(open(os.path.join(os.environ["GITHUB_WORKSPACE"], ".prototools"), "rb"))["dart"])')
-        echo "version=$version" >> "$GITHUB_OUTPUT"
+      uses: ./.github/actions/dart-version
     - uses: dart-lang/setup-dart@v1 # Configure `PUB_TOKEN` for OIDC
       with:
         sdk: ${{ steps.dart-version.outputs.version }}

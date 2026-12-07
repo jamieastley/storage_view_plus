@@ -10,13 +10,13 @@ class FlutterSecureStorageDriver implements StorageDriver {
   final FlutterSecureStorage secureStorage;
 
   @override
-  FutureOr<Set<String>> getKeys() async {
+  Future<Set<String>> getKeys() async {
     final entries = await secureStorage.readAll();
     return entries.keys.toSet();
   }
 
   @override
-  FutureOr<T?> read<T>(String key) async {
+  Future<T?> read<T>(String key) async {
     final value = await secureStorage.read(key: key);
 
     if (value == null) {
@@ -32,7 +32,7 @@ class FlutterSecureStorageDriver implements StorageDriver {
   }
 
   @override
-  FutureOr<void> write<T>({required String key, required T value}) async {
+  Future<void> write<T>({required String key, required T value}) async {
     switch (value) {
       case int() || double() || String() || bool():
         await secureStorage.write(key: key, value: value.toString());
@@ -42,6 +42,5 @@ class FlutterSecureStorageDriver implements StorageDriver {
   }
 
   @override
-  FutureOr<void> delete(String key) async =>
-      await secureStorage.delete(key: key);
+  Future<void> delete(String key) async => await secureStorage.delete(key: key);
 }

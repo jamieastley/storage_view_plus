@@ -12,8 +12,6 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
-  talker: ^5.0.0
-  talker_flutter: ^5.0.0
   material_ui: ^1.13.0
 
 dev_dependencies:

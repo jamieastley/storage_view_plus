@@ -54,21 +54,21 @@ class _StorageTableState extends State<StorageTable> {
                 style: widget.theme.columnTitleTextStyle,
               ),
             ),
-            onSort: widget.controller.cangeFilter,
+            onSort: widget.controller.changeFilter,
           ),
           DataColumn(
             label: Text(
               'Value',
               style: widget.theme.columnTitleTextStyle,
             ),
-            onSort: widget.controller.cangeFilter,
+            onSort: widget.controller.changeFilter,
           ),
           DataColumn(
             label: Text(
               'Type',
               style: widget.theme.columnTitleTextStyle,
             ),
-            onSort: widget.controller.cangeFilter,
+            onSort: widget.controller.changeFilter,
           ),
           const DataColumn(label: Text('')),
         ],

@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/models/models.dart';
-import 'package:storage_view_plus/src/ui/controller/exceptions/exceptions.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
 
 class StorageViewerController extends ChangeNotifier {
-  StorageViewerController(this._storage);
+  StorageViewerController(
+    this._storage, {
+    required this.onError,
+    required this.onUpdate,
+  });
 
   final StorageDriver _storage;
+  final void Function(Object error, StackTrace stacktrace)? onError;
+  final void Function(String message)? onUpdate;
 
   var _keys = <String>{};
   final _selectedKeys = <String>{};
@@ -38,79 +42,62 @@ class StorageViewerController extends ChangeNotifier {
       }
 
       notifyListeners();
-    } catch (e, st) {
-      final exception = StorageDriverException(
-        message: 'Load entries from storage exception',
-        exception: e,
-      );
-      talker.handle(exception, st);
+    } catch (err, stack) {
+      onError?.call(err, stack);
     }
   }
 
-  void cangeFilter(int index, bool asc) {}
+  void changeFilter(int index, bool asc) {}
 
   void search(String query) {
     try {
-      final matches = _data.entries.where((e) =>
-          e.value.toString().contains(query) ||
-          e.key.contains(query) ||
-          e.value.runtimeType.toString().contains(query));
+      final matches = _data.entries.where(
+        (e) =>
+            e.value.toString().contains(query) ||
+            e.key.contains(query) ||
+            e.value.runtimeType.toString().contains(query),
+      );
 
       final matchedMap = <String, dynamic>{};
       matchedMap.addEntries(matches);
       _data = matchedMap;
       notifyListeners();
-    } catch (e, st) {
-      final exception = StorageDriverException(
-        message: 'Search entries storage exception',
-        exception: e,
-      );
-      talker.handle(exception, st);
+    } catch (err, stack) {
+      onError?.call(err, stack);
     }
   }
 
   Future<void> delete(String key) async {
     try {
-      _storage.delete(key);
-      talker.info('Value with key ($key) was deleted');
+      await _storage.delete(key);
+      onUpdate?.call('Value with key ($key) was deleted');
       await load();
-    } catch (e, st) {
-      final exception = StorageDriverException(
-        message: 'Delete entry from storage exception',
-        exception: e,
-      );
-      talker.handle(exception, st);
+    } catch (err, stack) {
+      onError?.call(err, stack);
     }
   }
 
   Future<void> update(String key, dynamic value) async {
     try {
       await _storage.write(key: key, value: value);
-      talker.info('Value with key ($key) was updated');
+      onUpdate?.call('Value with key ($key) was updated');
       await load();
-    } catch (e, st) {
-      final exception = StorageDriverException(
-        message: 'Update entry storage exception',
-        exception: e,
-      );
-      talker.handle(exception, st);
+    } catch (err, stack) {
+      onError?.call(err, stack);
     }
   }
 
   Future<void> deleteSelectedEntries() async {
+    final count = _selectedKeys.length;
     try {
       for (final key in _selectedKeys) {
         await _storage.delete(key);
       }
+      onUpdate?.call('Successfully deleted ($count) entries');
       _selectedKeys.clear();
-      talker.info('Successful delete (${_selectedKeys.length}) entries');
       await load();
-    } catch (e, st) {
-      final exception = StorageDriverException(
-        message: 'Delete list entries storage exception',
-        exception: e,
-      );
-      talker.handle(exception, st);
+    } catch (err, stack) {
+      onError?.call(err, stack);
     }
   }
 

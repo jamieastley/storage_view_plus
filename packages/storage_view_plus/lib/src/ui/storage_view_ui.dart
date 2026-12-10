@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/exceptions/exceptions.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
 import 'package:storage_view_plus/src/ui/utils/utils.dart';
@@ -56,7 +56,7 @@ class _StorageViewState extends State<StorageView> {
         body: AnimatedBuilder(
           animation: _controller,
           builder: (context, _) {
-            final storageEnties = _controller.data;
+            final storageEntries = _controller.data;
             return Theme(
               data: ThemeData(
                 checkboxTheme:
@@ -86,7 +86,7 @@ class _StorageViewState extends State<StorageView> {
                           StorageTable(
                             theme: widget.theme,
                             controller: _controller,
-                            storageEnties: storageEnties,
+                            storageEntries: storageEntries,
                           ),
                           if (_controller.selectedEntry != null)
                             Expanded(
@@ -114,7 +114,7 @@ class _StorageViewState extends State<StorageView> {
                         child: StorageTable(
                           theme: widget.theme,
                           controller: _controller,
-                          storageEnties: storageEnties,
+                          storageEntries: storageEntries,
                         ),
                       ),
                     ),
@@ -144,7 +144,7 @@ class _StorageViewState extends State<StorageView> {
                                 builder: (context) => DeleteConfirmationModal(
                                   theme: widget.theme,
                                   title:
-                                      'Are you realy want delete all this fields ?',
+                                      'Are you really want to delete all these fields?',
                                 ),
                               );
                               if (confirmDelete ?? false) {
@@ -167,7 +167,7 @@ class _StorageViewState extends State<StorageView> {
                           height: 40,
                           child: ElevatedButton(
                             onPressed: () => _controller.toggleAllKeys(false),
-                            child: const Text('Cacnel'),
+                            child: const Text('Cancel'),
                           ),
                         ),
                       ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
 import 'package:storage_view_plus/src/ui/utils/utils.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
@@ -10,12 +10,12 @@ class StorageTable extends StatefulWidget {
     Key? key,
     required this.theme,
     required this.controller,
-    required this.storageEnties,
+    required this.storageEntries,
   }) : super(key: key);
 
   final StorageViewerController controller;
   final StorageViewTheme theme;
-  final Map<String, dynamic> storageEnties;
+  final Map<String, dynamic> storageEntries;
 
   @override
   State<StorageTable> createState() => _StorageTableState();
@@ -72,7 +72,7 @@ class _StorageTableState extends State<StorageTable> {
           ),
           const DataColumn(label: Text('')),
         ],
-        rows: widget.storageEnties.entries
+        rows: widget.storageEntries.entries
             .map(
               (e) => DataRow(
                 selected: widget.controller.selectedKeys.contains(e.key),
@@ -178,6 +178,7 @@ class _StorageTableState extends State<StorageTable> {
   }
 
   TableBorder _getDefaultTableBorder() {
-    return TableBorder.all(color: Colors.white.withValues(alpha: 0.2), width: 1);
+    return TableBorder.all(
+        color: Colors.white.withValues(alpha: 0.2), width: 1);
   }
 }

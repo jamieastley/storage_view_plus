@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/extensions/extensions.dart';
 import 'package:storage_view_plus/src/ui/utils/utils.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/entry_info.dart';

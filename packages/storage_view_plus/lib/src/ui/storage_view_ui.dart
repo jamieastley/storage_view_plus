@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
 import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/filled_text_field/filled_text_field.dart';

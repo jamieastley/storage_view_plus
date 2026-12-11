@@ -23,7 +23,5 @@ jobs:
       - run: flutter analyze
         working-directory: ${{ matrix.package }}
       - run: flutter test
-        # TODO: remove/update this when other packages have tests
-        if: ${{ matrix.package == 'packages/flutter_secure_storage_view_driver_plus' }}
         working-directory: ${{ matrix.package }}
 

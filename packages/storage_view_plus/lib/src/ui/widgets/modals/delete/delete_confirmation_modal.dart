@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
-import 'package:storage_view_plus/storage_view_plus.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 
 class DeleteConfirmationModal extends StatelessWidget {
   const DeleteConfirmationModal({
     Key? key,
     required this.theme,
-    this.title = 'Are you realy want delete this field ?',
+    this.title = 'Are you sure you want to delete this field?',
   }) : super(key: key);
 
   final StorageViewTheme theme;

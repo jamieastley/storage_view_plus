@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:storage_view_plus/src/extensions/extensions.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:storage_view_plus/src/extensions/map_entry.dart';
+import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
+import 'package:storage_view_plus/src/ui/utils/validator/validator.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/entry_info.dart';
-import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/typed.dart';
-import 'package:storage_view_plus/src/ui/widgets/widgets.dart';
-import 'package:storage_view_plus/storage_view_plus.dart';
+import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/bool_selector/bool_selector.dart';
+import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
 
 class EditFieldForm extends StatefulWidget {
   const EditFieldForm({
@@ -55,8 +56,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
 
   @override
   Widget build(BuildContext context) {
-    final double buttonHeight =
-        ResponsiveHelper.of(context).isSmallScreen ? 50 : 40;
+    final double buttonHeight = ResponsiveHelper.of(context).isSmallScreen ? 50 : 40;
     final isLargeScreen = ResponsiveHelper.of(context).isLargeScreen;
     return Padding(
       padding: widget.margin ?? const EdgeInsets.all(30),
@@ -111,8 +111,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
                         maxLines: null,
                         minLines: 3,
                         validator: _getValidator(),
-                        decoration:
-                            widget.theme.editValueInputDecoration?.copyWith(
+                        decoration: widget.theme.editValueInputDecoration?.copyWith(
                           hintText: 'Value',
                         ),
                       ),
@@ -141,8 +140,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
                           label: const Text('Delete'),
                           icon: const Icon(Icons.close),
                           style: ButtonStyle(
-                            backgroundColor:
-                                WidgetStateProperty.all(Colors.red),
+                            backgroundColor: WidgetStateProperty.all(Colors.red),
                           ),
                         ),
                       ),

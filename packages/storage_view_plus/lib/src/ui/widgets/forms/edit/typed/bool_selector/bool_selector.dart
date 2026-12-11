@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/bool_selector/bool_selector_item.dart';
-import 'package:storage_view_plus/storage_view_plus.dart';
 
 class BoolValueSelector extends StatefulWidget {
   const BoolValueSelector({

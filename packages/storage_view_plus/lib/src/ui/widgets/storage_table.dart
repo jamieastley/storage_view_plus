@@ -1,21 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
+import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
-import 'package:storage_view_plus/src/ui/widgets/widgets.dart';
-import 'package:storage_view_plus/storage_view_plus.dart';
+import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
 
 class StorageTable extends StatefulWidget {
   const StorageTable({
     Key? key,
     required this.theme,
     required this.controller,
-    required this.storageEnties,
+    required this.storageEntries,
   }) : super(key: key);
 
   final StorageViewerController controller;
   final StorageViewTheme theme;
-  final Map<String, dynamic> storageEnties;
+  final Map<String, dynamic> storageEntries;
 
   @override
   State<StorageTable> createState() => _StorageTableState();
@@ -33,8 +33,7 @@ class _StorageTableState extends State<StorageTable> {
       padding: EdgeInsets.all(isSmallScreen ? 10 : 20),
       decoration: BoxDecoration(
         color: widget.theme.cardColor,
-        borderRadius:
-            isSmallScreen ? BorderRadius.zero : BorderRadius.circular(6),
+        borderRadius: isSmallScreen ? BorderRadius.zero : BorderRadius.circular(6),
       ),
       child: DataTable(
         showCheckboxColumn: true,
@@ -49,30 +48,21 @@ class _StorageTableState extends State<StorageTable> {
           DataColumn(
             label: Container(
               constraints: BoxConstraints(maxWidth: size.width * 0.1),
-              child: Text(
-                'Key',
-                style: widget.theme.columnTitleTextStyle,
-              ),
+              child: Text('Key', style: widget.theme.columnTitleTextStyle),
             ),
-            onSort: widget.controller.cangeFilter,
+            onSort: widget.controller.changeFilter,
           ),
           DataColumn(
-            label: Text(
-              'Value',
-              style: widget.theme.columnTitleTextStyle,
-            ),
-            onSort: widget.controller.cangeFilter,
+            label: Text('Value', style: widget.theme.columnTitleTextStyle),
+            onSort: widget.controller.changeFilter,
           ),
           DataColumn(
-            label: Text(
-              'Type',
-              style: widget.theme.columnTitleTextStyle,
-            ),
-            onSort: widget.controller.cangeFilter,
+            label: Text('Type', style: widget.theme.columnTitleTextStyle),
+            onSort: widget.controller.changeFilter,
           ),
           const DataColumn(label: Text('')),
         ],
-        rows: widget.storageEnties.entries
+        rows: widget.storageEntries.entries
             .map(
               (e) => DataRow(
                 selected: widget.controller.selectedKeys.contains(e.key),
@@ -81,18 +71,17 @@ class _StorageTableState extends State<StorageTable> {
                 cells: <DataCell>[
                   DataCell(
                     Container(
+                      key: ValueKey(e.key),
                       constraints: isSmallScreen
                           ? null
                           : BoxConstraints(maxWidth: size.width * 0.2),
-                      child: Text(
-                        e.key,
-                        style: widget.theme.cellTextStyle,
-                      ),
+                      child: Text(e.key, style: widget.theme.cellTextStyle),
                     ),
                     onTap: () => _onCeilTap(e),
                   ),
                   DataCell(
                     Container(
+                      key: ValueKey('${e.key}-${e.value}'),
                       constraints: isSmallScreen
                           ? BoxConstraints(maxWidth: size.width * 0.7)
                           : BoxConstraints(maxWidth: size.width * 0.2),
@@ -119,6 +108,7 @@ class _StorageTableState extends State<StorageTable> {
                     widget.theme.deleteIcon ??
                         Icon(
                           Icons.close,
+                          key: ValueKey('delete-${e.key}'),
                           color: deleteIconTheme?.color,
                           size: deleteIconTheme?.size,
                         ),
@@ -135,9 +125,7 @@ class _StorageTableState extends State<StorageTable> {
   Future<void> _deleteByKey(MapEntry<String, dynamic> e) async {
     final confirmDelete = await showDialog<bool>(
       context: context,
-      builder: (context) => DeleteConfirmationModal(
-        theme: widget.theme,
-      ),
+      builder: (context) => DeleteConfirmationModal(theme: widget.theme),
     );
     if (confirmDelete ?? false) {
       widget.controller.delete(e.key);
@@ -178,6 +166,9 @@ class _StorageTableState extends State<StorageTable> {
   }
 
   TableBorder _getDefaultTableBorder() {
-    return TableBorder.all(color: Colors.white.withValues(alpha: 0.2), width: 1);
+    return TableBorder.all(
+      color: Colors.white.withValues(alpha: 0.2),
+      width: 1,
+    );
   }
 }

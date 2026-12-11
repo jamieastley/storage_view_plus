@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:storage_view_plus/src/models/models.dart';
+import 'package:storage_view_plus/storage_view_plus.dart';
 
 class StorageViewerController extends ChangeNotifier {
   StorageViewerController(

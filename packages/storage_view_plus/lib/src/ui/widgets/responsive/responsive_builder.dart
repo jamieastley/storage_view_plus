@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
+import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 
 class ResponsiveBuilder extends StatelessWidget {
   const ResponsiveBuilder({

@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
-import 'package:storage_view_plus/src/ui/utils/utils.dart';
-import 'package:storage_view_plus/src/ui/widgets/forms/forms.dart';
+import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
+import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
+import 'package:storage_view_plus/src/ui/widgets/forms/filled_text_field/filled_text_field.dart';
+import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
 import 'package:storage_view_plus/src/ui/widgets/responsive/responsive_builder.dart';
-import 'package:storage_view_plus/src/ui/widgets/widgets.dart';
+import 'package:storage_view_plus/src/ui/widgets/storage_table.dart';
 import 'package:storage_view_plus/storage_view_plus.dart';
 
 class StorageView extends StatefulWidget {

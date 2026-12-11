@@ -80,8 +80,8 @@ class StorageViewerController extends ChangeNotifier {
   Future<void> update(String key, dynamic value) async {
     try {
       await _storage.write(key: key, value: value);
-      onUpdate?.call('Value with key ($key) was updated');
       await load();
+      onUpdate?.call('Value with key ($key) was updated');
     } catch (err, stack) {
       onError?.call(err, stack);
     }

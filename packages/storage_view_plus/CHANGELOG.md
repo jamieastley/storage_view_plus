@@ -1,7 +1,7 @@
 ## 0.3.0
 
 - chore(storage_view_plus)!: migrate to material_ui (#10)
-    - **BREAKING CHANGE**: require Flutter >=3.47
+    - **BREAKING CHANGE**: require Flutter >=3.47, Dart >=3.13
     - remove dependency on `talker` and `talker_flutter`, expose callbacks to allow consumers to
       handle their own snackbars and logs
     - add initial unit/widget tests 

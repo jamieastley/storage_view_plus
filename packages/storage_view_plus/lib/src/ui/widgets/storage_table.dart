@@ -28,96 +28,96 @@ class _StorageTableState extends State<StorageTable> {
     final deleteIconTheme = widget.theme.deleteIconTheme;
     final responsive = ResponsiveHelper.of(context);
     final isSmallScreen = responsive.isSmallScreen;
-    return Container(
-      margin: EdgeInsets.all(isSmallScreen ? 0 : 20),
-      padding: EdgeInsets.all(isSmallScreen ? 10 : 20),
-      decoration: BoxDecoration(
-        color: widget.theme.cardColor,
-        borderRadius: isSmallScreen ? BorderRadius.zero : BorderRadius.circular(6),
-      ),
-      child: DataTable(
-        showCheckboxColumn: true,
-        onSelectAll: (selected) {
-          widget.controller.toggleAllKeys(selected);
-        },
-        checkboxHorizontalMargin: 16,
-        horizontalMargin: isSmallScreen ? 10 : 20,
-        columnSpacing: isSmallScreen ? 20 : 40,
-        border: widget.theme.tableBorder ?? _getDefaultTableBorder(),
-        columns: <DataColumn>[
-          DataColumn(
-            label: Container(
-              constraints: BoxConstraints(maxWidth: size.width * 0.1),
-              child: Text('Key', style: widget.theme.columnTitleTextStyle),
-            ),
-            onSort: widget.controller.changeFilter,
-          ),
-          DataColumn(
-            label: Text('Value', style: widget.theme.columnTitleTextStyle),
-            onSort: widget.controller.changeFilter,
-          ),
-          DataColumn(
-            label: Text('Type', style: widget.theme.columnTitleTextStyle),
-            onSort: widget.controller.changeFilter,
-          ),
-          const DataColumn(label: Text('')),
-        ],
-        rows: widget.storageEntries.entries
-            .map(
-              (e) => DataRow(
-                selected: widget.controller.selectedKeys.contains(e.key),
-                onLongPress: () => _onCeilTap(e),
-                onSelectChanged: (_) => widget.controller.setKeySelected(e.key),
-                cells: <DataCell>[
-                  DataCell(
-                    Container(
-                      key: ValueKey(e.key),
-                      constraints: isSmallScreen
-                          ? null
-                          : BoxConstraints(maxWidth: size.width * 0.2),
-                      child: Text(e.key, style: widget.theme.cellTextStyle),
-                    ),
-                    onTap: () => _onCeilTap(e),
-                  ),
-                  DataCell(
-                    Container(
-                      key: ValueKey('${e.key}-${e.value}'),
-                      constraints: isSmallScreen
-                          ? BoxConstraints(maxWidth: size.width * 0.7)
-                          : BoxConstraints(maxWidth: size.width * 0.2),
-                      child: Text(
-                        '${e.value}',
-                        style: widget.theme.cellTextStyle,
-                      ),
-                    ),
-                    onTap: () => _onCeilTap(e),
-                  ),
-                  DataCell(
-                    Container(
-                      constraints: isSmallScreen
-                          ? null
-                          : BoxConstraints(maxWidth: size.width * 0.2),
-                      child: Text(
-                        '${e.value.runtimeType}',
-                        style: widget.theme.cellTextStyle,
-                      ),
-                    ),
-                    onTap: () => _onCeilTap(e),
-                  ),
-                  DataCell(
-                    widget.theme.deleteIcon ??
-                        Icon(
-                          Icons.close,
-                          key: ValueKey('delete-${e.key}'),
-                          color: deleteIconTheme?.color,
-                          size: deleteIconTheme?.size,
-                        ),
-                    onTap: () => _deleteByKey(e),
-                  ),
-                ],
+    return Card(
+      child: Container(
+        margin: EdgeInsets.all(isSmallScreen ? 0 : 20),
+        decoration: BoxDecoration(
+          borderRadius: isSmallScreen ? BorderRadius.zero : BorderRadius.circular(6),
+        ),
+        child: DataTable(
+          showCheckboxColumn: true,
+          onSelectAll: (selected) {
+            widget.controller.toggleAllKeys(selected);
+          },
+          checkboxHorizontalMargin: 16,
+          horizontalMargin: isSmallScreen ? 10 : 20,
+          columnSpacing: isSmallScreen ? 20 : 40,
+          border: widget.theme.tableBorder ?? _getDefaultTableBorder(),
+          columns: <DataColumn>[
+            DataColumn(
+              label: Container(
+                constraints: BoxConstraints(maxWidth: size.width * 0.1),
+                child: Text('Key', style: widget.theme.columnTitleTextStyle),
               ),
-            )
-            .toList(),
+              onSort: widget.controller.changeFilter,
+            ),
+            DataColumn(
+              label: Text('Value', style: widget.theme.columnTitleTextStyle),
+              onSort: widget.controller.changeFilter,
+            ),
+            DataColumn(
+              label: Text('Type', style: widget.theme.columnTitleTextStyle),
+              onSort: widget.controller.changeFilter,
+            ),
+            const DataColumn(label: Text('')),
+          ],
+          rows: widget.storageEntries.entries
+              .map(
+                (e) => DataRow(
+                  selected: widget.controller.selectedKeys.contains(e.key),
+                  onLongPress: () => _onCeilTap(e),
+                  onSelectChanged: (_) => widget.controller.setKeySelected(e.key),
+                  cells: <DataCell>[
+                    DataCell(
+                      Container(
+                        key: ValueKey(e.key),
+                        constraints: isSmallScreen
+                            ? null
+                            : BoxConstraints(maxWidth: size.width * 0.2),
+                        child: Text(e.key, style: widget.theme.cellTextStyle),
+                      ),
+                      onTap: () => _onCeilTap(e),
+                    ),
+                    DataCell(
+                      Container(
+                        key: ValueKey('${e.key}-${e.value}'),
+                        constraints: isSmallScreen
+                            ? BoxConstraints(maxWidth: size.width * 0.7)
+                            : BoxConstraints(maxWidth: size.width * 0.2),
+                        child: Text(
+                          '${e.value}',
+                          style: widget.theme.cellTextStyle,
+                        ),
+                      ),
+                      onTap: () => _onCeilTap(e),
+                    ),
+                    DataCell(
+                      Container(
+                        constraints: isSmallScreen
+                            ? null
+                            : BoxConstraints(maxWidth: size.width * 0.2),
+                        child: Text(
+                          '${e.value.runtimeType}',
+                          style: widget.theme.cellTextStyle,
+                        ),
+                      ),
+                      onTap: () => _onCeilTap(e),
+                    ),
+                    DataCell(
+                      widget.theme.deleteIcon ??
+                          Icon(
+                            Icons.close,
+                            key: ValueKey('delete-${e.key}'),
+                            color: deleteIconTheme?.color,
+                            size: deleteIconTheme?.size,
+                          ),
+                      onTap: () => _deleteByKey(e),
+                    ),
+                  ],
+                ),
+              )
+              .toList(),
+        ),
       ),
     );
   }

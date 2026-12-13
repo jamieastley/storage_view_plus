@@ -18,6 +18,7 @@ class EditFieldForm extends StatefulWidget {
     this.width,
   }) : super(key: key);
 
+  // TODO: remove
   final StorageViewTheme theme;
   final MapEntry<String, dynamic> entry;
   final VoidCallback onDeleted;
@@ -55,21 +56,18 @@ class _EditFieldFormState extends State<EditFieldForm> {
   }
 
   @override
+  void dispose() {
+    _textController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final double buttonHeight = ResponsiveHelper.of(context).isSmallScreen ? 50 : 40;
     final isLargeScreen = ResponsiveHelper.of(context).isLargeScreen;
-    return Padding(
-      padding: widget.margin ?? const EdgeInsets.all(30),
-      child: Container(
-        width: widget.width,
-        margin: const EdgeInsets.all(20).copyWith(
-          left: 0,
-        ),
+    return Card(
+      child: Padding(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: widget.theme.cardColor,
-          borderRadius: BorderRadius.circular(6),
-        ),
         child: GestureDetector(
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
@@ -84,36 +82,31 @@ class _EditFieldFormState extends State<EditFieldForm> {
                 children: [
                   Text(
                     'Edit storage entry',
-                    style: widget.theme.cellTextStyle?.copyWith(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 30),
                   Text(
                     'Entry data (${widget.entry.value.runtimeType.toString()})',
-                    style: widget.theme.cellTextStyle?.copyWith(fontSize: 20),
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 10),
                   EntryInfo(theme: widget.theme, entry: widget.entry),
                   const SizedBox(height: 30),
                   Text(
                     'Edit value',
-                    style: widget.theme.cellTextStyle?.copyWith(fontSize: 20),
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 10),
                   if (widget.entry.isNum || widget.entry.isString)
                     Form(
                       key: _formKey,
                       child: TextFormField(
-                        style: widget.theme.editValueTextStyle,
+                        style: Theme.of(context).textTheme.bodyLarge,
                         controller: _textController,
                         maxLines: null,
                         minLines: 3,
                         validator: _getValidator(),
-                        decoration: widget.theme.editValueInputDecoration?.copyWith(
-                          hintText: 'Value',
-                        ),
+                        decoration: const InputDecoration(hintText: 'Value'),
                       ),
                     )
                   else if (widget.entry.isBool)
@@ -126,15 +119,21 @@ class _EditFieldFormState extends State<EditFieldForm> {
                     ),
                 ],
               ),
+
               Padding(
                 padding: const EdgeInsets.only(top: 30),
-                child: Row(
-                  children: [
-                    if (isLargeScreen) const Spacer(flex: 4),
-                    Expanded(
-                      flex: 2,
-                      child: SizedBox(
-                        height: buttonHeight,
+                child: Center(
+                  child: Wrap(
+                    alignment: .center,
+                    spacing: 20,
+                    runSpacing: 20,
+                    direction: Axis.horizontal,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: buttonHeight,
+                          minWidth: isLargeScreen ? 150 : 100,
+                        ),
                         child: ElevatedButton.icon(
                           onPressed: _onDeleteTap,
                           label: const Text('Delete'),
@@ -144,20 +143,22 @@ class _EditFieldFormState extends State<EditFieldForm> {
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      flex: 2,
-                      child: SizedBox(
-                        height: buttonHeight,
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: buttonHeight,
+                          minWidth: isLargeScreen ? 150 : 100,
+                        ),
                         child: ElevatedButton.icon(
                           onPressed: _onSaveTap,
                           label: const Text('Save'),
                           icon: const Icon(Icons.save),
+                          style: ButtonStyle(
+                            backgroundColor: WidgetStateProperty.all(Colors.blue),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],

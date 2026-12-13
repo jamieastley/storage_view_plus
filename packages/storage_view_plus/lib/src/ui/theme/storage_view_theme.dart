@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-const _columnTitleTextStyle =
-    TextStyle(color: Colors.white, fontWeight: FontWeight.bold);
+const _columnTitleTextStyle = TextStyle(color: Colors.white, fontWeight: FontWeight.bold);
 
 const _cellTextStyle = TextStyle(color: Colors.white);
 
@@ -10,10 +9,8 @@ const _deleteIconTheme = IconThemeData(
   size: 20,
 );
 
-const _textFieldBorder =
-    OutlineInputBorder(borderSide: BorderSide(color: Colors.white));
-const _textFieldErrorBorder =
-    OutlineInputBorder(borderSide: BorderSide(color: Colors.red));
+const _textFieldBorder = OutlineInputBorder(borderSide: BorderSide(color: Colors.white));
+const _textFieldErrorBorder = OutlineInputBorder(borderSide: BorderSide(color: Colors.red));
 
 const _editValueInputDecoration = InputDecoration(
   hintStyle: TextStyle(
@@ -26,6 +23,7 @@ const _editValueInputDecoration = InputDecoration(
     fontWeight: FontWeight.w600,
   ),
   filled: true,
+  fillColor: Color(0xFF3C3E4E),
   contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
   floatingLabelBehavior: FloatingLabelBehavior.never,
   enabledBorder: _textFieldBorder,
@@ -33,6 +31,8 @@ const _editValueInputDecoration = InputDecoration(
   border: _textFieldBorder,
   errorBorder: _textFieldErrorBorder,
 );
+
+const backgroundColour = Color(0xFF1E1F28);
 
 class StorageViewTheme {
   const StorageViewTheme({
@@ -72,3 +72,56 @@ class StorageViewTheme {
     );
   }
 }
+
+ThemeData buildStorageViewTheme() => ThemeData(
+  brightness: .dark,
+  cardTheme: const CardThemeData(
+    margin: .all(20),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(6))),
+  ),
+  inputDecorationTheme: InputDecorationThemeData(
+    hintStyle: TextStyle(
+      color: Colors.white.withValues(alpha: 0.3),
+      fontWeight: FontWeight.w500,
+      fontSize: 16,
+    ),
+    floatingLabelStyle: const TextStyle(
+      fontWeight: FontWeight.w600,
+    ),
+    filled: true,
+    // fillColor: backgroundColour,
+    focusColor: Colors.white.withValues(alpha: 0.3),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    floatingLabelBehavior: FloatingLabelBehavior.never,
+    border: OutlineInputBorder(
+      borderSide: const BorderSide(color: Colors.transparent),
+      borderRadius: BorderRadius.circular(6),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(6),
+      borderSide: const BorderSide(color: Colors.red),
+    ),
+    hoverColor: Colors.white.withValues(alpha: 0.1),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(6),
+      borderSide: BorderSide(
+        color: Colors.white.withValues(alpha: 0.3),
+      ),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(color: Colors.transparent),
+      borderRadius: BorderRadius.circular(6),
+    ),
+  ),
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+      foregroundColor: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+    ),
+  ),
+  dataTableTheme: const DataTableThemeData(
+    headingTextStyle: _columnTitleTextStyle,
+    dataTextStyle: _cellTextStyle,
+  ),
+);

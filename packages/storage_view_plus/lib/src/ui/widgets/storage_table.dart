@@ -79,7 +79,7 @@ class _StorageTableState extends State<StorageTable> {
               .map(
                 (e) => DataRow(
                   selected: widget.controller.selectedKeys.contains(e.key),
-                  onLongPress: () => _onCeilTap(e),
+                  onLongPress: () => _onCellTap(e),
                   onSelectChanged: (_) => widget.controller.setKeySelected(e.key),
                   cells: <DataCell>[
                     DataCell(
@@ -93,7 +93,7 @@ class _StorageTableState extends State<StorageTable> {
                           style: theme.textTheme.bodyMedium,
                         ),
                       ),
-                      onTap: () => _onCeilTap(e),
+                      onTap: () => _onCellTap(e),
                     ),
                     DataCell(
                       Container(
@@ -106,7 +106,7 @@ class _StorageTableState extends State<StorageTable> {
                           style: theme.textTheme.bodyMedium,
                         ),
                       ),
-                      onTap: () => _onCeilTap(e),
+                      onTap: () => _onCellTap(e),
                     ),
                     DataCell(
                       Container(
@@ -118,7 +118,7 @@ class _StorageTableState extends State<StorageTable> {
                           style: theme.textTheme.bodyMedium,
                         ),
                       ),
-                      onTap: () => _onCeilTap(e),
+                      onTap: () => _onCellTap(e),
                     ),
                     DataCell(
                       Icon(
@@ -148,7 +148,7 @@ class _StorageTableState extends State<StorageTable> {
     }
   }
 
-  void _onCeilTap(MapEntry<String, dynamic> e) {
+  void _onCellTap(MapEntry<String, dynamic> e) {
     if (ResponsiveHelper.of(context).isSmallScreen) {
       _showEditDialog(e);
       return;

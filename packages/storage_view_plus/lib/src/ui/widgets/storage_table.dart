@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
 import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
@@ -8,13 +8,11 @@ import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmati
 class StorageTable extends StatefulWidget {
   const StorageTable({
     Key? key,
-    required this.theme,
     required this.controller,
     required this.storageEntries,
   }) : super(key: key);
 
   final StorageViewerController controller;
-  final StorageViewTheme theme;
   final Map<String, dynamic> storageEntries;
 
   @override
@@ -25,12 +23,12 @@ class _StorageTableState extends State<StorageTable> {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final deleteIconTheme = widget.theme.deleteIconTheme;
     final responsive = ResponsiveHelper.of(context);
     final isSmallScreen = responsive.isSmallScreen;
+    final theme = Theme.of(context);
     return Card(
       child: Container(
-        margin: EdgeInsets.all(isSmallScreen ? 0 : 20),
+        margin: EdgeInsets.all(isSmallScreen ? 0 : Spacing.s5),
         decoration: BoxDecoration(
           borderRadius: isSmallScreen ? BorderRadius.zero : BorderRadius.circular(6),
         ),
@@ -39,24 +37,40 @@ class _StorageTableState extends State<StorageTable> {
           onSelectAll: (selected) {
             widget.controller.toggleAllKeys(selected);
           },
-          checkboxHorizontalMargin: 16,
-          horizontalMargin: isSmallScreen ? 10 : 20,
-          columnSpacing: isSmallScreen ? 20 : 40,
-          border: widget.theme.tableBorder ?? _getDefaultTableBorder(),
+          checkboxHorizontalMargin: Spacing.s4,
+          horizontalMargin: isSmallScreen ? Spacing.s2_5 : Spacing.s5,
+          columnSpacing: isSmallScreen ? Spacing.s5 : Spacing.s10,
+          border: TableBorder.all(
+            color: Colors.white.withValues(alpha: 0.2),
+            width: 1,
+          ),
           columns: <DataColumn>[
             DataColumn(
               label: Container(
                 constraints: BoxConstraints(maxWidth: size.width * 0.1),
-                child: Text('Key', style: widget.theme.columnTitleTextStyle),
+                child: Text(
+                  'Key',
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
               ),
               onSort: widget.controller.changeFilter,
             ),
             DataColumn(
-              label: Text('Value', style: widget.theme.columnTitleTextStyle),
+              label: Text(
+                'Value',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               onSort: widget.controller.changeFilter,
             ),
             DataColumn(
-              label: Text('Type', style: widget.theme.columnTitleTextStyle),
+              label: Text(
+                'Type',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               onSort: widget.controller.changeFilter,
             ),
             const DataColumn(label: Text('')),
@@ -74,7 +88,10 @@ class _StorageTableState extends State<StorageTable> {
                         constraints: isSmallScreen
                             ? null
                             : BoxConstraints(maxWidth: size.width * 0.2),
-                        child: Text(e.key, style: widget.theme.cellTextStyle),
+                        child: Text(
+                          e.key,
+                          style: theme.textTheme.bodyMedium,
+                        ),
                       ),
                       onTap: () => _onCeilTap(e),
                     ),
@@ -86,7 +103,7 @@ class _StorageTableState extends State<StorageTable> {
                             : BoxConstraints(maxWidth: size.width * 0.2),
                         child: Text(
                           '${e.value}',
-                          style: widget.theme.cellTextStyle,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ),
                       onTap: () => _onCeilTap(e),
@@ -98,19 +115,18 @@ class _StorageTableState extends State<StorageTable> {
                             : BoxConstraints(maxWidth: size.width * 0.2),
                         child: Text(
                           '${e.value.runtimeType}',
-                          style: widget.theme.cellTextStyle,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ),
                       onTap: () => _onCeilTap(e),
                     ),
                     DataCell(
-                      widget.theme.deleteIcon ??
-                          Icon(
-                            Icons.close,
-                            key: ValueKey('delete-${e.key}'),
-                            color: deleteIconTheme?.color,
-                            size: deleteIconTheme?.size,
-                          ),
+                      Icon(
+                        Icons.close,
+                        key: ValueKey('delete-${e.key}'),
+                        color: Colors.red,
+                        size: Spacing.s6,
+                      ),
                       onTap: () => _deleteByKey(e),
                     ),
                   ],
@@ -125,7 +141,7 @@ class _StorageTableState extends State<StorageTable> {
   Future<void> _deleteByKey(MapEntry<String, dynamic> e) async {
     final confirmDelete = await showDialog<bool>(
       context: context,
-      builder: (context) => DeleteConfirmationModal(theme: widget.theme),
+      builder: (context) => const DeleteConfirmationModal(),
     );
     if (confirmDelete ?? false) {
       widget.controller.delete(e.key);
@@ -144,12 +160,11 @@ class _StorageTableState extends State<StorageTable> {
     showDialog(
       context: context,
       builder: (context) => Dialog(
-        insetPadding: const EdgeInsets.all(0),
+        insetPadding: EdgeInsets.zero,
         backgroundColor: Colors.transparent,
         child: SingleChildScrollView(
           child: EditFieldForm(
             width: double.infinity,
-            theme: widget.theme,
             entry: e,
             onDeleted: () {
               widget.controller.delete(e.key);
@@ -162,13 +177,6 @@ class _StorageTableState extends State<StorageTable> {
           ),
         ),
       ),
-    );
-  }
-
-  TableBorder _getDefaultTableBorder() {
-    return TableBorder.all(
-      color: Colors.white.withValues(alpha: 0.2),
-      width: 1,
     );
   }
 }

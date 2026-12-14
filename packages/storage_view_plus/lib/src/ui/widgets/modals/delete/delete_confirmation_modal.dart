@@ -1,31 +1,24 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 
 class DeleteConfirmationModal extends StatelessWidget {
   const DeleteConfirmationModal({
     Key? key,
-    required this.theme,
     this.title = 'Are you sure you want to delete this field?',
   }) : super(key: key);
 
-  final StorageViewTheme theme;
   final String title;
 
   @override
-  Widget build(BuildContext context) {
-    final isSmallScreen = ResponsiveHelper.of(context).isSmallScreen;
-    final buttonHeight = isSmallScreen ? 50.0 : 50.0;
-    return Center(
+  Widget build(BuildContext context) => Center(
+    child: Card(
       child: Container(
-        width: isSmallScreen ? null : 370,
-        margin: const EdgeInsets.all(20),
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: theme.backgroundColor,
-          borderRadius: BorderRadius.circular(10),
-        ),
+        width: ResponsiveHelper.of(context).isSmallScreen ? null : 370,
+        margin: const EdgeInsets.all(Spacing.s5),
+        padding: const EdgeInsets.all(Spacing.s5),
         child: Column(
+          spacing: Spacing.s4,
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
@@ -33,31 +26,32 @@ class DeleteConfirmationModal extends StatelessWidget {
               child: Text(
                 title,
                 textAlign: TextAlign.center,
-                style: theme.editValueTextStyle?.copyWith(fontSize: 20),
+                style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
             Row(
+              spacing: Spacing.s4,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Expanded(
                   child: SizedBox(
-                    height: buttonHeight,
+                    height: Spacing.buttonHeight,
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context, false);
-                      },
+                      onPressed: () => Navigator.pop(context, false),
+                      style: ButtonStyle(
+                        backgroundColor: WidgetStateProperty.all(
+                          Theme.of(context).colorScheme.onInverseSurface,
+                        ),
+                      ),
                       child: const Text('No'),
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
                 Expanded(
                   child: SizedBox(
-                    height: buttonHeight,
+                    height: Spacing.buttonHeight,
                     child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.pop(context, true);
-                      },
+                      onPressed: () => Navigator.pop(context, true),
                       style: ButtonStyle(
                         backgroundColor: WidgetStateProperty.all(Colors.red),
                       ),
@@ -70,6 +64,6 @@ class DeleteConfirmationModal extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }

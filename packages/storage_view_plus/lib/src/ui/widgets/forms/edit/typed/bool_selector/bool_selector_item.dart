@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 
 class BoolSelectorItem extends StatelessWidget {
   const BoolSelectorItem({
     Key? key,
-    required this.theme,
     required this.onTap,
     required this.title,
     required this.selected,
   }) : super(key: key);
 
-  final StorageViewTheme theme;
   final VoidCallback onTap;
   final String title;
   final bool selected;
@@ -23,18 +21,21 @@ class BoolSelectorItem extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Spacing.s2_5,
+          vertical: Spacing.s4,
+        ),
         decoration: BoxDecoration(
-          color: theme.lightCardColor,
+          color: t.cardColor,
           border: Border.all(
-            color: !selected ? Colors.transparent : t.primaryColor,
+            color: !selected ? Colors.transparent : t.highlightColor,
           ),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
           title,
           style: TextStyle(
-            color: !selected ? Colors.white : t.primaryColor,
+            color: selected ? Colors.white : Colors.white.withValues(alpha: 0.3),
             fontSize: 18,
           ),
         ),

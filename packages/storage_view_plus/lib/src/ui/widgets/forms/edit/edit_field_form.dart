@@ -1,16 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/extensions/map_entry.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 import 'package:storage_view_plus/src/ui/utils/validator/validator.dart';
-import 'package:storage_view_plus/src/ui/widgets/forms/edit/entry_info.dart';
+import 'package:storage_view_plus/src/ui/widgets/forms/edit/info_row.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/bool_selector/bool_selector.dart';
 import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
 
 class EditFieldForm extends StatefulWidget {
   const EditFieldForm({
     Key? key,
-    required this.theme,
     required this.entry,
     required this.onDeleted,
     required this.onUpdated,
@@ -18,8 +17,6 @@ class EditFieldForm extends StatefulWidget {
     this.width,
   }) : super(key: key);
 
-  // TODO: remove
-  final StorageViewTheme theme;
   final MapEntry<String, dynamic> entry;
   final VoidCallback onDeleted;
   final Function(dynamic value) onUpdated;
@@ -63,7 +60,6 @@ class _EditFieldFormState extends State<EditFieldForm> {
 
   @override
   Widget build(BuildContext context) {
-    final double buttonHeight = ResponsiveHelper.of(context).isSmallScreen ? 50 : 40;
     final isLargeScreen = ResponsiveHelper.of(context).isLargeScreen;
     return Card(
       child: Padding(
@@ -87,14 +83,14 @@ class _EditFieldFormState extends State<EditFieldForm> {
                   const SizedBox(height: 30),
                   Text(
                     'Entry data (${widget.entry.value.runtimeType.toString()})',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 10),
-                  EntryInfo(theme: widget.theme, entry: widget.entry),
+                  InfoRow(title: 'Key', value: widget.entry.key),
                   const SizedBox(height: 30),
                   Text(
                     'Edit value',
-                    style: Theme.of(context).textTheme.headlineSmall,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 10),
                   if (widget.entry.isNum || widget.entry.isString)
@@ -112,7 +108,6 @@ class _EditFieldFormState extends State<EditFieldForm> {
                   else if (widget.entry.isBool)
                     BoolValueSelector(
                       value: widget.entry.value,
-                      theme: widget.theme,
                       onChange: (val) {
                         _boolValueUpdated = val;
                       },
@@ -131,7 +126,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
                     children: [
                       ConstrainedBox(
                         constraints: BoxConstraints(
-                          minHeight: buttonHeight,
+                          minHeight: Spacing.buttonHeight,
                           minWidth: isLargeScreen ? 150 : 100,
                         ),
                         child: ElevatedButton.icon(
@@ -145,7 +140,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
                       ),
                       ConstrainedBox(
                         constraints: BoxConstraints(
-                          minHeight: buttonHeight,
+                          minHeight: Spacing.buttonHeight,
                           minWidth: isLargeScreen ? 150 : 100,
                         ),
                         child: ElevatedButton.icon(
@@ -185,9 +180,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
   Future<void> _onDeleteTap() async {
     final confirmDelete = await showDialog<bool>(
       context: context,
-      builder: (context) => DeleteConfirmationModal(
-        theme: widget.theme,
-      ),
+      builder: (context) => const DeleteConfirmationModal(),
     );
     if (confirmDelete ?? false) {
       widget.onDeleted();

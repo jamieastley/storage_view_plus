@@ -4,14 +4,14 @@ import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 class ResponsiveBuilder extends StatelessWidget {
   const ResponsiveBuilder({
     Key? key,
+    required this.smallScreen,
     required this.largeScreen,
     this.mediumScreen,
-    this.smallScreen,
   }) : super(key: key);
 
+  final WidgetBuilder smallScreen;
   final WidgetBuilder largeScreen;
   final WidgetBuilder? mediumScreen;
-  final WidgetBuilder? smallScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -25,15 +25,10 @@ class ResponsiveBuilder extends StatelessWidget {
           if (mediumScreen != null) {
             return mediumScreen!.call(context);
           }
-          return largeScreen.call(context);
+          return smallScreen.call(context);
         }
-        if (smallScreen != null) {
-          return smallScreen!.call(context);
-        }
-        if (mediumScreen != null) {
-          return mediumScreen!.call(context);
-        }
-        return largeScreen.call(context);
+
+        return smallScreen.call(context);
       },
     );
   }

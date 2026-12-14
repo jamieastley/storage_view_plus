@@ -106,11 +106,13 @@ class _StorageViewState extends State<StorageView> {
                         ),
                     ],
                   ),
-                  smallScreen: (context) => SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: StorageTable(
-                      controller: _controller,
-                      storageEntries: storageEntries,
+                  smallScreen: (context) => Center(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: StorageTable(
+                        controller: _controller,
+                        storageEntries: storageEntries,
+                      ),
                     ),
                   ),
                 ),

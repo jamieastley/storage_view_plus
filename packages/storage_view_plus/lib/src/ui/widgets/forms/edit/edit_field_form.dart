@@ -97,6 +97,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
                     Form(
                       key: _formKey,
                       child: TextFormField(
+                        key: const Key('editValueInput'),
                         style: Theme.of(context).textTheme.bodyLarge,
                         controller: _textController,
                         maxLines: null,

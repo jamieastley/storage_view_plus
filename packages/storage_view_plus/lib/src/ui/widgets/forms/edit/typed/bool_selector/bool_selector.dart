@@ -30,12 +30,14 @@ class _BoolValueSelectorState extends State<BoolValueSelector> {
     return Column(
       children: [
         BoolSelectorItem(
+          key: const Key('boolSelectorTrue'),
           title: 'true',
           onTap: () => _onChange(true),
           selected: _value == true,
         ),
         const SizedBox(height: Spacing.s2_5),
         BoolSelectorItem(
+          key: const Key('boolSelectorFalse'),
           title: 'false',
           onTap: () => _onChange(false),
           selected: _value == false,

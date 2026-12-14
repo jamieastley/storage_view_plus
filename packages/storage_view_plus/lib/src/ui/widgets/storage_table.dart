@@ -166,6 +166,7 @@ class _StorageTableState extends State<StorageTable> {
         backgroundColor: Colors.transparent,
         child: SingleChildScrollView(
           child: EditFieldForm(
+            showCloseButton: true,
             width: double.infinity,
             entry: e,
             onDeleted: () {

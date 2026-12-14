@@ -13,6 +13,7 @@ class EditFieldForm extends StatefulWidget {
     required this.entry,
     required this.onDeleted,
     required this.onUpdated,
+    required this.showCloseButton,
     this.margin,
     this.width,
   }) : super(key: key);
@@ -22,6 +23,7 @@ class EditFieldForm extends StatefulWidget {
   final Function(dynamic value) onUpdated;
   final EdgeInsets? margin;
   final double? width;
+  final bool showCloseButton;
 
   @override
   State<EditFieldForm> createState() => _EditFieldFormState();
@@ -63,7 +65,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
     final isLargeScreen = ResponsiveHelper.of(context).isLargeScreen;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(Spacing.s5),
         child: GestureDetector(
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
@@ -76,9 +78,21 @@ class _EditFieldFormState extends State<EditFieldForm> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Edit storage entry',
-                    style: Theme.of(context).textTheme.headlineMedium,
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Edit storage entry',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                      if (widget.showCloseButton)
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 30),
                   Text(

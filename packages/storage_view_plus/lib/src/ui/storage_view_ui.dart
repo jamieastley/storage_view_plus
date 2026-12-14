@@ -89,6 +89,7 @@ class _StorageViewState extends State<StorageView> {
                         Expanded(
                           flex: 1,
                           child: EditFieldForm(
+                            showCloseButton: false,
                             margin: EdgeInsets.zero,
                             entry: _controller.selectedEntry!,
                             onDeleted: () {

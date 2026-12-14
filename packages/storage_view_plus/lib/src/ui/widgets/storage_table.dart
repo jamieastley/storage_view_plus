@@ -141,6 +141,7 @@ class _StorageTableState extends State<StorageTable> {
   Future<void> _deleteByKey(MapEntry<String, dynamic> e) async {
     final confirmDelete = await showDialog<bool>(
       context: context,
+      routeSettings: const RouteSettings(name: '/confirmDelete'),
       builder: (context) => const DeleteConfirmationModal(),
     );
     if (confirmDelete ?? false) {
@@ -159,6 +160,7 @@ class _StorageTableState extends State<StorageTable> {
   void _showEditDialog(MapEntry<String, dynamic> e) {
     showDialog(
       context: context,
+      routeSettings: const RouteSettings(name: '/edit'),
       builder: (context) => Dialog(
         insetPadding: EdgeInsets.zero,
         backgroundColor: Colors.transparent,

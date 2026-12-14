@@ -137,6 +137,7 @@ class _StorageViewState extends State<StorageView> {
                         onPressed: () async {
                           final confirmDelete = await showDialog<bool>(
                             context: context,
+                            routeSettings: const RouteSettings(name: '/confirmDeleteAll'),
                             builder: (context) => const DeleteConfirmationModal(
                               title: 'Are you really sure you want to delete all these fields?',
                             ),

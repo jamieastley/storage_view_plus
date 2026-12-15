@@ -269,13 +269,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.2"
-  shared_preferences_storage_view_driver:
+  shared_preferences_storage_view_driver_plus:
     dependency: "direct main"
     description:
       path: ".."
       relative: true
     source: path
-    version: "0.1.0-dev.5"
+    version: "0.1.0"
   shared_preferences_web:
     dependency: transitive
     description:

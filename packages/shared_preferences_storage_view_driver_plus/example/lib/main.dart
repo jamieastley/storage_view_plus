@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shared_preferences_storage_view_driver/shared_preferences_storage_view_driver.dart';
+import 'package:shared_preferences_storage_view_driver_plus/shared_preferences_storage_view_driver_plus.dart';
 import 'package:storage_view_plus/storage_view_plus.dart';
 
 void main() async {

@@ -72,20 +72,32 @@ class MockStorageDriver implements StorageDriver {
 }
 ```
 
-### Implement StoargeView
+### Implement StorageView
 
 After the driver was connected, you can use StorageView anywhere in your application.
 
 ```dart
-final _mockStorageDriver = MockStorageDriver();
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
 
-Scaffold(
-  body: Theme( // optional - this can be omitted to instead inherit your apps theme
-    data: buildStorageViewTheme(),
-    child: StorageView(
-    storageDriver: driver,
-  ),
-),
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final driver = MockStorageDriver();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      // optional - can be omitted to inherit your apps styling
+      theme: buildStorageViewTheme(),
+      home: Scaffold(
+        body: StorageView(storageDriver: driver),
+      ),
+    );
+  }
+}
 ```
 
 ## Issues

@@ -1,6 +1,7 @@
 import 'dart:async';
+
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:storage_view/storage_view.dart';
+import 'package:storage_view_plus/storage_view_plus.dart';
 
 class SharedPreferencesDriver implements StorageDriver {
   SharedPreferencesDriver(this.sharedPreferences);

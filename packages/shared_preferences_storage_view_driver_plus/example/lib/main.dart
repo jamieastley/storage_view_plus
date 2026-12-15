@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shared_preferences_storage_view_driver/shared_preferences_storage_view_driver.dart';
-import 'package:storage_view/storage_view.dart';
+import 'package:shared_preferences_storage_view_driver_plus/shared_preferences_storage_view_driver_plus.dart';
+import 'package:storage_view_plus/storage_view_plus.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,10 +39,7 @@ class _SharedPreferencesExampleState extends State<SharedPreferencesExample> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'SharedPreferencesExample',
-      theme: ThemeData(
-        primarySwatch: Colors.green,
-        primaryColor: Colors.green,
-      ),
+      theme: buildStorageViewTheme(),
       home: Scaffold(
         body: StorageView(
           storageDriver: SharedPreferencesDriver(widget.sharedPreferences),

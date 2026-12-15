@@ -20,5 +20,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          # TODO: update path
-          package-directory: packages/shared_preferences_storage_view_driver
+          package-directory: packages/shared_preferences_storage_view_driver_plus

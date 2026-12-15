@@ -1,3 +1,10 @@
+## 0.4.0
+
+- **BREAKING CHANGE**: feat(storage_view_plus)!: remove `StorageViewTheme` in favour of inheriting
+  `ThemeData` (#12)
+    - recreate Android/iOS/Web examples within `storage_view_plus`
+    - adds initial widget tests for `StorageView`
+
 ## 0.3.0
 
 - chore(storage_view_plus)!: migrate to material_ui (#10)

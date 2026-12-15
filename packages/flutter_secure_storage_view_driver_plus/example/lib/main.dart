@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_secure_storage_view_driver_plus/flutter_secure_storage_view_driver_plus.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:storage_view/storage_view.dart';
 
 void main() async {
@@ -20,8 +20,7 @@ class SharedPreferencesExample extends StatefulWidget {
   final FlutterSecureStorage secureStorage;
 
   @override
-  State<SharedPreferencesExample> createState() =>
-      _SharedPreferencesExampleState();
+  State<SharedPreferencesExample> createState() => _SharedPreferencesExampleState();
 }
 
 class _SharedPreferencesExampleState extends State<SharedPreferencesExample> {

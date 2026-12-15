@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/ui/controller/storage_viewer_controller.dart';
-import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/edit_field_form.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/filled_text_field/filled_text_field.dart';
 import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
@@ -14,10 +14,8 @@ class StorageView extends StatefulWidget {
     required this.storageDriver,
     this.onUpdate,
     this.onError,
-    this.theme = const StorageViewTheme(),
   }) : super(key: key);
 
-  final StorageViewTheme theme;
   final StorageDriver storageDriver;
   final void Function(Object error, StackTrace stacktrace)? onError;
   final void Function(String message)? onUpdate;
@@ -57,82 +55,71 @@ class _StorageViewState extends State<StorageView> {
 
   @override
   Widget build(BuildContext context) {
-    final responsive = ResponsiveHelper.of(context);
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: responsive.isSmallScreen
-          ? widget.theme.cardColor
-          : widget.theme.backgroundColor,
       body: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {
           final storageEntries = _controller.data;
-          return Theme(
-            data: ThemeData(
-              checkboxTheme:
-                  widget.theme.checkboxTheme ?? _getDefaultCheckboxTheme(),
-            ),
-            child: CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  toolbarHeight: 70,
-                  backgroundColor: widget.theme.cardColor,
-                  automaticallyImplyLeading: false,
-                  title: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: FilledTextField(
-                      controller: _searchController,
-                      theme: widget.theme,
-                      hintText: 'Search',
-                    ),
+          return CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                toolbarHeight: 70,
+                automaticallyImplyLeading: false,
+                title: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Spacing.s2_5),
+                  child: FilledTextField(
+                    controller: _searchController,
+                    hintText: 'Search',
                   ),
-                  floating: true,
                 ),
-                SliverToBoxAdapter(
-                  child: ResponsiveBuilder(
-                    largeScreen: (context) => Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        StorageTable(
-                          theme: widget.theme,
-                          controller: _controller,
-                          storageEntries: storageEntries,
-                        ),
-                        if (_controller.selectedEntry != null)
-                          Expanded(
-                            flex: 1,
-                            child: EditFieldForm(
-                              theme: widget.theme,
-                              margin: EdgeInsets.zero,
-                              entry: _controller.selectedEntry!,
-                              onDeleted: () {
-                                _controller.delete(
-                                  _controller.selectedEntry!.key,
-                                );
-                              },
-                              onUpdated: (value) {
-                                _controller.update(
-                                  _controller.selectedEntry!.key,
-                                  value,
-                                );
-                              },
-                            ),
+                floating: true,
+              ),
+              SliverToBoxAdapter(
+                child: ResponsiveBuilder(
+                  largeScreen: (context) => Row(
+                    spacing: 0,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      StorageTable(
+                        controller: _controller,
+                        storageEntries: storageEntries,
+                      ),
+                      if (_controller.selectedEntry != null)
+                        Expanded(
+                          flex: 1,
+                          child: EditFieldForm(
+                            showCloseButton: false,
+                            margin: EdgeInsets.zero,
+                            entry: _controller.selectedEntry!,
+                            onDeleted: () {
+                              _controller.delete(
+                                _controller.selectedEntry!.key,
+                              );
+                            },
+                            onUpdated: (value) {
+                              _controller.update(
+                                _controller.selectedEntry!.key,
+                                value,
+                              );
+                            },
                           ),
-                      ],
-                    ),
-                    smallScreen: (context) => SingleChildScrollView(
+                        ),
+                    ],
+                  ),
+                  smallScreen: (context) => Center(
+                    child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: StorageTable(
-                        theme: widget.theme,
                         controller: _controller,
                         storageEntries: storageEntries,
                       ),
                     ),
                   ),
                 ),
-                const SliverToBoxAdapter(child: SizedBox(height: 70)),
-              ],
-            ),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 70)),
+            ],
           );
         },
       ),
@@ -143,18 +130,19 @@ class _StorageViewState extends State<StorageView> {
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
+                spacing: Spacing.s2_5,
                 children: [
                   Expanded(
                     flex: 2,
                     child: SizedBox(
-                      height: 40,
+                      height: Spacing.s10,
                       child: ElevatedButton.icon(
                         onPressed: () async {
                           final confirmDelete = await showDialog<bool>(
                             context: context,
-                            builder: (context) => DeleteConfirmationModal(
-                              theme: widget.theme,
-                              title: 'Are you really want to delete all these fields?',
+                            routeSettings: const RouteSettings(name: '/confirmDeleteAll'),
+                            builder: (context) => const DeleteConfirmationModal(
+                              title: 'Are you really sure you want to delete all these fields?',
                             ),
                           );
                           if (confirmDelete ?? false) {
@@ -169,13 +157,17 @@ class _StorageViewState extends State<StorageView> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
                   Expanded(
                     flex: 2,
                     child: SizedBox(
-                      height: 40,
+                      height: Spacing.s10,
                       child: ElevatedButton(
                         onPressed: () => _controller.toggleAllKeys(false),
+                        style: ButtonStyle(
+                          backgroundColor: WidgetStateProperty.all(
+                            Theme.of(context).colorScheme.onInverseSurface,
+                          ),
+                        ),
                         child: const Text('Cancel'),
                       ),
                     ),
@@ -188,15 +180,6 @@ class _StorageViewState extends State<StorageView> {
         },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-    );
-  }
-
-  _getDefaultCheckboxTheme() {
-    return CheckboxThemeData(
-      checkColor: WidgetStateProperty.all(Colors.white),
-      side: WidgetStateBorderSide.resolveWith(
-        (_) => const BorderSide(width: 1, color: Colors.white),
-      ),
     );
   }
 }

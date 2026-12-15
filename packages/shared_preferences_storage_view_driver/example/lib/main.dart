@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_storage_view_driver/shared_preferences_storage_view_driver.dart';
 import 'package:storage_view/storage_view.dart';
@@ -20,8 +20,7 @@ class SharedPreferencesExample extends StatefulWidget {
   final SharedPreferences sharedPreferences;
 
   @override
-  State<SharedPreferencesExample> createState() =>
-      _SharedPreferencesExampleState();
+  State<SharedPreferencesExample> createState() => _SharedPreferencesExampleState();
 }
 
 class _SharedPreferencesExampleState extends State<SharedPreferencesExample> {
@@ -31,8 +30,7 @@ class _SharedPreferencesExampleState extends State<SharedPreferencesExample> {
     widget.sharedPreferences
       ..setInt('int ${rnd.nextInt(100).toString()}', rnd.nextInt(10000))
       ..setDouble('double ${rnd.nextInt(100).toString()}', rnd.nextDouble())
-      ..setString('String  ${rnd.nextInt(100).toString()}',
-          DateTime.now().toIso8601String())
+      ..setString('String  ${rnd.nextInt(100).toString()}', DateTime.now().toIso8601String())
       ..setBool('bool ${rnd.nextInt(100).toString()}', false);
     super.initState();
   }

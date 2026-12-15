@@ -20,10 +20,8 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Local Storage Example',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        textTheme: const TextTheme(),
-      ),
+      theme: buildStorageViewTheme(),
+      themeMode: .dark,
       home: Scaffold(
         body: StorageView(storageDriver: _mockStorageDriver),
       ),

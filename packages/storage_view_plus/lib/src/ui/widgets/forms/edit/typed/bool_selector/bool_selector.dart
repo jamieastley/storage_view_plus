@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/bool_selector/bool_selector_item.dart';
 
 class BoolValueSelector extends StatefulWidget {
@@ -7,12 +7,10 @@ class BoolValueSelector extends StatefulWidget {
     Key? key,
     required this.value,
     required this.onChange,
-    required this.theme,
   }) : super(key: key);
 
   final bool value;
   final ValueChanged<bool> onChange;
-  final StorageViewTheme theme;
 
   @override
   State<BoolValueSelector> createState() => _BoolValueSelectorState();
@@ -32,15 +30,15 @@ class _BoolValueSelectorState extends State<BoolValueSelector> {
     return Column(
       children: [
         BoolSelectorItem(
+          key: const Key('boolSelectorTrue'),
           title: 'true',
-          theme: widget.theme,
           onTap: () => _onChange(true),
           selected: _value == true,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: Spacing.s2_5),
         BoolSelectorItem(
+          key: const Key('boolSelectorFalse'),
           title: 'false',
-          theme: widget.theme,
           onTap: () => _onChange(false),
           selected: _value == false,
         ),

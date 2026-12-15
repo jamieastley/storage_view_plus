@@ -9,6 +9,7 @@
 </div>
 
 ## Getting started
+
 Follow these steps to use this package
 
 ### Add dependency
@@ -25,17 +26,28 @@ import 'package:storage_view_plus/storage_view_plus.dart';
 ```
 
 ### Implement driver
-The package uses a driver [StorageDriver](https://github.com/jamieastley/storage_view_plus/blob/main/packages/storage_view_plus/lib/src/models/storage_driver.dart) to interact with the database. <br>
-In order to connect your database you should use one of available drivers: <br>
 
-- [shared_preferences_storage_view_driver](https://github.com/jamieastley/storage_view_plus/tree/main/packages/shared_preferences_storage_view_driver) that works with [shared_preferences](https://pub.dev/packages/shared_preferences) <br> See [example](https://github.com/jamieastley/storage_view_plus/tree/main/packages/shared_preferences_storage_view_driver/example) for more information
-- [flutter_secure_storage_view_driver](https://github.com/jamieastley/storage_view_plus/tree/main/packages/flutter_secure_storage_view_driver) that works with [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) <br> See [example](https://github.com/jamieastley/storage_view_plus/tree/main/packages/flutter_secure_storage_view_driver/example) for more information
+The package uses a
+driver [StorageDriver](https://github.com/jamieastley/storage_view_plus/blob/main/packages/storage_view_plus/lib/src/models/storage_driver.dart)
+to interact with the database.
+
+In order to connect your database you should use one of available drivers:
+
+- [shared_preferences_storage_view_driver](https://github.com/jamieastley/storage_view_plus/tree/main/packages/shared_preferences_storage_view_driver)
+  that works with [shared_preferences](https://pub.dev/packages/shared_preferences) <br>
+  See [example](https://github.com/jamieastley/storage_view_plus/tree/main/packages/shared_preferences_storage_view_driver/example)
+  for more information
+- [flutter_secure_storage_view_driver](https://github.com/jamieastley/storage_view_plus/tree/main/packages/flutter_secure_storage_view_driver)
+  that works with [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) <br>
+  See [example](https://github.com/jamieastley/storage_view_plus/tree/main/packages/flutter_secure_storage_view_driver/example)
+  for more information
 
 Or create your own StorageDriver implementation like there:
+
 ```dart
 class MockStorageDriver implements StorageDriver {
   final _data = <String, dynamic>{
-    'test_id' : 'test',
+    'test_id': 'test',
   };
 
   @override
@@ -61,14 +73,22 @@ class MockStorageDriver implements StorageDriver {
 ```
 
 ### Implement StoargeView
+
 After the driver was connected, you can use StorageView anywhere in your application.
+
 ```dart
 final _mockStorageDriver = MockStorageDriver();
+
 Scaffold(
-    body: StorageView(storageDriver: _mockStorageDriver),
+  body: Theme( // optional - this can be omitted to instead inherit your apps theme
+    data: buildStorageViewTheme(),
+    child: StorageView(
+    storageDriver: driver,
+  ),
 ),
 ```
 
 ## Issues
 
-For any issues, please create an issue on the correct [GitHub repository](https://github.com/jamieastley/storage_view_plus/issues).
+For any issues, please create an issue on the
+correct [GitHub repository](https://github.com/jamieastley/storage_view_plus/issues).

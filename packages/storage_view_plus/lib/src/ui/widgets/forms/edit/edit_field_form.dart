@@ -1,29 +1,29 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:storage_view_plus/src/extensions/map_entry.dart';
-import 'package:storage_view_plus/src/ui/theme/storage_view_theme.dart';
+import 'package:storage_view_plus/src/ui/theme/consts.dart';
 import 'package:storage_view_plus/src/ui/utils/responsive_helper.dart';
 import 'package:storage_view_plus/src/ui/utils/validator/validator.dart';
-import 'package:storage_view_plus/src/ui/widgets/forms/edit/entry_info.dart';
+import 'package:storage_view_plus/src/ui/widgets/forms/edit/info_row.dart';
 import 'package:storage_view_plus/src/ui/widgets/forms/edit/typed/bool_selector/bool_selector.dart';
 import 'package:storage_view_plus/src/ui/widgets/modals/delete/delete_confirmation_modal.dart';
 
 class EditFieldForm extends StatefulWidget {
   const EditFieldForm({
     Key? key,
-    required this.theme,
     required this.entry,
     required this.onDeleted,
     required this.onUpdated,
+    required this.showCloseButton,
     this.margin,
     this.width,
   }) : super(key: key);
 
-  final StorageViewTheme theme;
   final MapEntry<String, dynamic> entry;
   final VoidCallback onDeleted;
   final Function(dynamic value) onUpdated;
   final EdgeInsets? margin;
   final double? width;
+  final bool showCloseButton;
 
   @override
   State<EditFieldForm> createState() => _EditFieldFormState();
@@ -55,21 +55,17 @@ class _EditFieldFormState extends State<EditFieldForm> {
   }
 
   @override
+  void dispose() {
+    _textController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final double buttonHeight = ResponsiveHelper.of(context).isSmallScreen ? 50 : 40;
     final isLargeScreen = ResponsiveHelper.of(context).isLargeScreen;
-    return Padding(
-      padding: widget.margin ?? const EdgeInsets.all(30),
-      child: Container(
-        width: widget.width,
-        margin: const EdgeInsets.all(20).copyWith(
-          left: 0,
-        ),
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: widget.theme.cardColor,
-          borderRadius: BorderRadius.circular(6),
-        ),
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Spacing.s5),
         child: GestureDetector(
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
@@ -82,59 +78,72 @@ class _EditFieldFormState extends State<EditFieldForm> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Edit storage entry',
-                    style: widget.theme.cellTextStyle?.copyWith(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          'Edit storage entry',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                      ),
+                      if (widget.showCloseButton)
+                        IconButton(
+                          icon: const Icon(Icons.close),
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 30),
                   Text(
                     'Entry data (${widget.entry.value.runtimeType.toString()})',
-                    style: widget.theme.cellTextStyle?.copyWith(fontSize: 20),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 10),
-                  EntryInfo(theme: widget.theme, entry: widget.entry),
+                  InfoRow(title: 'Key', value: widget.entry.key),
                   const SizedBox(height: 30),
                   Text(
                     'Edit value',
-                    style: widget.theme.cellTextStyle?.copyWith(fontSize: 20),
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 10),
                   if (widget.entry.isNum || widget.entry.isString)
                     Form(
                       key: _formKey,
                       child: TextFormField(
-                        style: widget.theme.editValueTextStyle,
+                        key: const Key('editValueInput'),
+                        style: Theme.of(context).textTheme.bodyLarge,
                         controller: _textController,
                         maxLines: null,
                         minLines: 3,
                         validator: _getValidator(),
-                        decoration: widget.theme.editValueInputDecoration?.copyWith(
-                          hintText: 'Value',
-                        ),
+                        decoration: const InputDecoration(hintText: 'Value'),
                       ),
                     )
                   else if (widget.entry.isBool)
                     BoolValueSelector(
                       value: widget.entry.value,
-                      theme: widget.theme,
                       onChange: (val) {
                         _boolValueUpdated = val;
                       },
                     ),
                 ],
               ),
+
               Padding(
                 padding: const EdgeInsets.only(top: 30),
-                child: Row(
-                  children: [
-                    if (isLargeScreen) const Spacer(flex: 4),
-                    Expanded(
-                      flex: 2,
-                      child: SizedBox(
-                        height: buttonHeight,
+                child: Center(
+                  child: Wrap(
+                    alignment: .center,
+                    spacing: 20,
+                    runSpacing: 20,
+                    direction: Axis.horizontal,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: Spacing.buttonHeight,
+                          minWidth: isLargeScreen ? 150 : 100,
+                        ),
                         child: ElevatedButton.icon(
                           onPressed: _onDeleteTap,
                           label: const Text('Delete'),
@@ -144,20 +153,22 @@ class _EditFieldFormState extends State<EditFieldForm> {
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      flex: 2,
-                      child: SizedBox(
-                        height: buttonHeight,
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          minHeight: Spacing.buttonHeight,
+                          minWidth: isLargeScreen ? 150 : 100,
+                        ),
                         child: ElevatedButton.icon(
                           onPressed: _onSaveTap,
                           label: const Text('Save'),
                           icon: const Icon(Icons.save),
+                          style: ButtonStyle(
+                            backgroundColor: WidgetStateProperty.all(Colors.blue),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -184,9 +195,7 @@ class _EditFieldFormState extends State<EditFieldForm> {
   Future<void> _onDeleteTap() async {
     final confirmDelete = await showDialog<bool>(
       context: context,
-      builder: (context) => DeleteConfirmationModal(
-        theme: widget.theme,
-      ),
+      builder: (context) => const DeleteConfirmationModal(),
     );
     if (confirmDelete ?? false) {
       widget.onDeleted();

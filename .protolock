@@ -3,6 +3,6 @@
 [[tools.flutter]]
 os = "macos"
 arch = "arm64"
-spec = "~3.47"
-version = "3.47.9"
-checksum = "sha256:6545b85938745dc5070e9faf2adf70233c1811009d87fe6d27bfcda5a04b7698"
+spec = "~3.50"
+version = "3.50.3"
+checksum = "sha256:2a6c9fef5472d4edf8ca56ac32ba9b09220146c10e07ca219cd4b7d65cb981ae"

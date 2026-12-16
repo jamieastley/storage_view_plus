@@ -13,16 +13,15 @@ class SharedPreferencesAsyncDriver implements StorageDriver {
 
   @override
   Future<T?> read<T>(String key) async => switch (T) {
-        const (int) => await _sharedPreferences.getInt(key) as T?,
-        const (double) => await _sharedPreferences.getDouble(key) as T?,
-        const (String) => await _sharedPreferences.getString(key) as T?,
-        const (List<String>) =>
-          await _sharedPreferences.getStringList(key) as T?,
-        const (bool) => await _sharedPreferences.getBool(key) as T?,
-        _ => throw UnsupportedError(
-            'Unsupported type: $T. Supported types are int, double, String, List<String>, and bool.',
-          ),
-      };
+    const (int) => await _sharedPreferences.getInt(key) as T?,
+    const (double) => await _sharedPreferences.getDouble(key) as T?,
+    const (String) => await _sharedPreferences.getString(key) as T?,
+    const (List<String>) => await _sharedPreferences.getStringList(key) as T?,
+    const (bool) => await _sharedPreferences.getBool(key) as T?,
+    _ => throw UnsupportedError(
+      'Unsupported type: $T. Supported types are int, double, String, List<String>, and bool.',
+    ),
+  };
 
   @override
   Future<void> write<T>({required String key, required T value}) async {
@@ -33,8 +32,8 @@ class SharedPreferencesAsyncDriver implements StorageDriver {
       List<String> value => await _sharedPreferences.setStringList(key, value),
       bool value => await _sharedPreferences.setBool(key, value),
       _ => throw UnsupportedError(
-          'Unsupported type: $T. Supported types are int, double, String, List<String>, and bool.',
-        ),
+        'Unsupported type: $T. Supported types are int, double, String, List<String>, and bool.',
+      ),
     };
   }
 

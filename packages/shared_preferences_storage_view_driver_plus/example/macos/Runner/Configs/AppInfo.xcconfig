@@ -8,7 +8,7 @@
 PRODUCT_NAME = shared_preferences_example
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.frezycode.sharedPreferencesExample
+PRODUCT_BUNDLE_IDENTIFIER = com.example.sharedPreferencesExample
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2022 com.frezycode. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.

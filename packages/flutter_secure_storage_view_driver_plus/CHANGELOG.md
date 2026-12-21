@@ -1,3 +1,7 @@
+## 0.3.0
+
+- **BREAKING CHANGE**: bump to flutter_secure_storage ^11.0.0 ([#24](https://github.com/jamieastley/storage_view_plus/pull/24))
+
 ## 0.2.0
 
 - update example and recreate the platform projects

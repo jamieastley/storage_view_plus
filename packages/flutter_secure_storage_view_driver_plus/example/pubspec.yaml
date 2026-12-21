@@ -9,12 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_secure_storage: ^10.0.0
+  flutter_secure_storage: any
   storage_view_plus: ^0.4.0
   flutter_secure_storage_view_driver_plus:
     path: ../
   cupertino_icons: ^1.0.2
-  material_ui: ^1.13.0
+  material_ui: any
 
 dev_dependencies:
   flutter_test:

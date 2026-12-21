@@ -1,3 +1,11 @@
+## 0.3.0
+
+#### **BREAKING CHANGES**
+
+- bump to `flutter_secure_storage: ^11.0.0`
+- required Dart >=3.8.0, Flutter >=3.19.0
+  - aligns with `flutter_secure_storage` 
+
 ## 0.2.0
 
 - update example and recreate the platform projects
